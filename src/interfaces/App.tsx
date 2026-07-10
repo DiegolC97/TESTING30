@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { UserDto } from '@application/dtos/UserDto';
 import { useUseCases } from './providers/UseCasesContext';
+import { useCounter } from './hooks/useCounter';
+import { CounterDisplay } from './components/CounterDisplay';
 import { RegisterUserForm } from './components/RegisterUserForm';
 import { UserList } from './components/UserList';
 
@@ -10,6 +12,7 @@ import { UserList } from './components/UserList';
  */
 export default function App() {
   const { registerUser, listUsers } = useUseCases();
+  const { value } = useCounter();
   const [users, setUsers] = useState<UserDto[]>([]);
 
   const refresh = useCallback(async () => {
@@ -36,6 +39,11 @@ export default function App() {
           React + TypeScript + Vite + Tailwind, structured with Clean Architecture.
         </p>
       </header>
+
+      <section className="mb-8 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <h2 className="mb-4 text-lg font-semibold text-gray-900">Counter</h2>
+        <CounterDisplay value={value} />
+      </section>
 
       <section className="mb-8 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
         <h2 className="mb-4 text-lg font-semibold text-gray-900">Register a user</h2>
