@@ -36,3 +36,6 @@ dist-ssr
 # Misc
 coverage
 .cache
+
+# TypeScript incremental build info
+*.tsbuildinfo

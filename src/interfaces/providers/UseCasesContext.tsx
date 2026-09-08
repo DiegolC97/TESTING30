@@ -34,6 +34,10 @@ export function UseCasesProvider({
   return <UseCasesContext.Provider value={useCases}>{children}</UseCasesContext.Provider>;
 }
 
+// The hook must live next to the context it reads. Exporting it alongside the
+// provider component is intentional; fast-refresh falls back to a full reload
+// for this file only.
+// eslint-disable-next-line react-refresh/only-export-components
 export function useUseCases(): AppUseCases {
   const ctx = useContext(UseCasesContext);
   if (ctx === null) {

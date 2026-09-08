@@ -40,7 +40,7 @@ export function RegisterUserForm({ onSubmit }: RegisterUserFormProps) {
           id="name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="rounded-md border border-gray-300 px-3 py-2 focus:border-brand-500 focus:outline-none"
+          className="rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-brand-500 focus:outline-none"
           placeholder="Ada Lovelace"
         />
       </div>
@@ -53,7 +53,7 @@ export function RegisterUserForm({ onSubmit }: RegisterUserFormProps) {
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="rounded-md border border-gray-300 px-3 py-2 focus:border-brand-500 focus:outline-none"
+          className="rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-brand-500 focus:outline-none"
           placeholder="ada@example.com"
         />
       </div>
