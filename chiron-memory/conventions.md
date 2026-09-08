@@ -2,16 +2,14 @@
 
 A rule the codebase follows — naming, patterns, and where things live.
 
-## Marketing UI lives under components/landing; screens are *Page components
+## Landing-page presentation components (SiteHeader, Hero, Features, Footer, LandingPage) li…
 
-- **What**: Purely presentational landing sections (`SiteHeader`, `Hero`, `Features`, `Footer`) live in `src/interfaces/components/landing/` and are composed by `LandingPage`. Screens that orchestrate use cases are `*Page.tsx` in `src/interfaces/components/` (e.g. `RegisterPage`). `App` only picks a page.
-- **Why**: Keeps `App` a thin route switch and separates zero-logic marketing UI from use-case-driven screens, matching the "controllers are thin" rule for the interfaces layer.
-- **Where**: `src/interfaces/components/landing/`, `src/interfaces/components/RegisterPage.tsx`.
-- **Learned**: 2026-09-08, landing page work order.
+What: Landing-page presentation components (SiteHeader, Hero, Features, Footer, LandingPage) live under src/interfaces/components/landing/ · Why: keeps the new marketing surface grouped and separate from existing form/list components while staying inside the presentation layer with no imports from @domain or @infrastructure · Where: src/interfaces/components/landing/ <!-- id: 65ee5075-89e0-42cf-acd6-5e5dd9403cbd-1 -->
 
-## Design tokens for UI: brand indigo, rounded-lg/gray-200, Tailwind only
+## The registration UI was extracted from App.tsx into its own src/interfaces/components/Reg…
 
-- **What**: Accents and primary buttons use the `brand` scale (`bg-brand-600 hover:bg-brand-700`, `bg-brand-50` tiles, `text-brand-600`). Cards use `rounded-lg border border-gray-200 bg-white shadow-sm`. No inline `style=` and no new global CSS beyond `index.css`.
-- **Why**: The `brand` palette in `tailwind.config.js` only defines 50/100/500/600/700, and the existing form already uses this border language; staying inside it keeps the app visually consistent without extra CSS.
-- **Where**: `tailwind.config.js`, `src/interfaces/components/**`.
-- **Learned**: 2026-09-08, landing page work order.
+What: The registration UI was extracted from App.tsx into its own src/interfaces/components/RegisterPage.tsx (with a 'Back to home' link), leaving App.tsx as a thin switch that renders LandingPage or RegisterPage based on the hash route · Why: — · Where: src/interfaces/App.tsx, src/interfaces/components/RegisterPage.tsx <!-- id: 65ee5075-89e0-42cf-acd6-5e5dd9403cbd-2 -->
+
+## New UI must reuse the existing design tokens exactly: the `brand` indigo Tailwind scale (…
+
+What: New UI must reuse the existing design tokens exactly: the `brand` indigo Tailwind scale (e.g. bg-brand-600) for accents/primary buttons, the system-ui font stack from index.css, and the rounded-lg / border-gray-200 style already used by existing components like RegisterUserForm · Why: keeps new marketing surfaces visually consistent with the existing form/list UI without introducing new design tokens or inline styles · Where: tailwind.config.js, src/interfaces/index.css, src/interfaces/components/RegisterUserForm.tsx <!-- id: 65ee5075-89e0-42cf-acd6-5e5dd9403cbd-6 -->
